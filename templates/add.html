@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head><title>Add Movie</title></head>
+<body>
+    <h1>➕ เพิ่มหนังใหม่</h1>
+    <form method="POST">
+        ชื่อหนัง: <input type="text" name="name" required><br><br>
+        ราคา: <input type="number" name="price" required><br><br>
+        สต็อก: <input type="number" name="stock" required><br><br>
+        URL รูปภาพ: <input type="text" name="image"><br><br>
+        หมวดหมู่: 
+        <select name="category_id">
+            {% for cat in categories %}
+            <option value="{{ cat.id }}">{{ cat.name }}</option>
+            {% endfor %}
+        </select><br><br>
+        <button type="submit">บันทึกข้อมูล</button>
+        <a href="/">ยกเลิก</a>
+    </form>
+</body>
+</html>

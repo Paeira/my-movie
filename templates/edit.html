@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head><title>Edit Movie</title></head>
+<body>
+    <h1>📝 แก้ไขข้อมูลหนัง</h1>
+    <form method="POST">
+        ชื่อหนัง: <input type="text" name="name" value="{{ item.name }}" required><br><br>
+        ราคา: <input type="number" name="price" value="{{ item.price }}" required><br><br>
+        สต็อก: <input type="number" name="stock" value="{{ item.stock }}" required><br><br>
+        URL รูปภาพ: <input type="text" name="image" value="{{ item.image }}"><br><br>
+        หมวดหมู่: 
+        <select name="category_id">
+            {% for cat in categories %}
+            <option value="{{ cat.id }}" {% if cat.id == item.category_id %}selected{% endif %}>
+                {{ cat.name }}
+            </option>
+            {% endfor %}
+        </select><br><br>
+        <button type="submit">อัปเดตข้อมูล</button>
+        <a href="/">ยกเลิก</a>
+    </form>
+</body>
+</html>

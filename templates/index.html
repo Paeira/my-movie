@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head><title>Movie Shop</title></head>
+<body>
+    <h1>🎬 รายการหนังในร้าน</h1>
+    <a href="/add"><button>+ เพิ่มหนังใหม่</button></a>
+    <hr>
+    <div style="display: flex; flex-wrap: wrap;">
+        {% for movie in movies %}
+        <div style="border: 1px solid #ccc; margin: 10px; padding: 10px; width: 200px;">
+            <img src="{{ movie.image }}" width="100%">
+            <h3>{{ movie.name }}</h3>
+            <p>ประเภท: <b>{{ movie.cat_name }}</b></p>
+            <p>ราคา: {{ movie.price }} บาท</p>
+            <p>คงเหลือ: {{ movie.stock }} เรื่อง</p>
+            <a href="/edit/{{ movie.id }}">แก้ไข</a> | 
+            <a href="/delete/{{ movie.id }}" onclick="return confirm('ยืนยันการลบ?')">ลบ</a>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>
